@@ -1,0 +1,9 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {mkdtempSync,readFileSync,rmSync} from 'node:fs';
+import {tmpdir} from 'node:os';
+import path from 'node:path';
+import {createGame} from '../engine.mjs';
+import {voteToEnd,endVoteStatus,historyStore} from '../history.mjs';
+test('strict majority includes offline seats, bots auto-agree and repeated votes do not add votes',()=>{const r={players:[{id:'a'},{id:'b'},{id:'c'},{id:'d',bot:true}],game:{}};assert.equal(voteToEnd(r,'a').yes,2);assert.equal(endVoteStatus(r).approved,false);assert.equal(voteToEnd(r,'a').yes,2);assert.equal(voteToEnd(r,'b',false).approved,false);assert.equal(voteToEnd(r,'c').approved,true);assert.throws(()=>voteToEnd(r,'outsider'));assert.equal(endVoteStatus(r).required,3);assert.throws(()=>voteToEnd(r,'a',false));assert.equal(endVoteStatus(r).approved,true)});
+test('history persists asset breakdown without avatars, raw tokens or active game state',()=>{const dir=mkdtempSync(path.join(tmpdir(),'manila-history-'));try{const players=['a','b','c'].map(id=>({id,name:id,token:'secret-'+id,avatar:'large'}));const r={code:'123456',players,game:createGame(players,()=>0)};r.game.players[0].shares[0].mortgaged=true;r.game.market={nutmeg:5,silk:10,jade:20,ginseng:30};const store=historyStore(dir),record=store.save(r,'vote');const p=record.players.find(p=>p.id==='a');assert.equal(p.debt,15);assert.equal(p.shares.reduce((n,s)=>n+s.count,0),2);assert.equal(p.total,p.cash+p.stockValue-15);assert.equal(store.read(r.code,'invalid'),null);assert.equal(historyStore(dir).read(r.code,'secret-a').history.endedAt,record.endedAt);assert.deepEqual(store.save(r,'completed'),record);const raw=readFileSync(path.join(dir,'history','123456.json'),'utf8');assert.ok(!raw.includes('secret-'));assert.ok(!raw.includes('avatar'));assert.ok(!raw.includes('boats'));assert.throws(()=>store.read('../x','secret-a'))}finally{rmSync(dir,{recursive:true,force:true})}});

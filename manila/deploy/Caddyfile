@@ -1,0 +1,6 @@
+# Replace game.example.com with your domain pointing at 180.76.57.233.
+game.example.com {
+    reverse_proxy 127.0.0.1:3000 {
+        flush_interval -1
+    }
+}

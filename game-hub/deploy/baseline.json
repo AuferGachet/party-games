@@ -1,0 +1,8 @@
+{
+  "manila/server.mjs": "4ddac31ef08fd3124ed8662cec6ac10332242943d0b7b42d4329108fa5780244",
+  "manila/public/app.js": "c6b7952f8a7682cfdda1d7e210bd3c842f2c51a80bd6b0631d617ccd7afd7eae",
+  "manila/public/index.html": "fcecd0e478461a216b498dd1d6dbc985c4bb2a950b96a39f565747b5b70b3caa",
+  "party-host/server.mjs": "bb7fa5e0d7a2ab8b6fc90388448d7d84e9a24d9b72ffb443354c205efcdf1e8e",
+  "party-host/public/app.js": "9e3295c90b75c93f5ae915b62e9ecad12a37d413104bebdce3083c61582f9701",
+  "party-host/public/index.html": "1103676707372ae24e801b7a86f5376a7de8035b6c94fa47a43553c952bd7068"
+}

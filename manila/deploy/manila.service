@@ -1,0 +1,23 @@
+[Unit]
+Description=Manila multiplayer board game
+After=network.target
+
+[Service]
+Type=simple
+User=manila
+WorkingDirectory=/opt/manila
+ExecStart=/usr/bin/node /opt/manila/server.mjs
+Environment=NODE_ENV=production
+Environment=PORT=3000
+Environment=DATA_DIR=/opt/manila/data
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/opt/manila/data
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target

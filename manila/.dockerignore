@@ -1,0 +1,9 @@
+data
+node_modules
+.git
+test
+*.tar.gz
+ssh*
+*.pem
+*.key
+deploy/known_hosts

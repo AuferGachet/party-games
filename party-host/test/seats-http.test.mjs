@@ -1,0 +1,12 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {spawn} from 'node:child_process';import {mkdtemp,rm} from 'node:fs/promises';import {tmpdir} from 'node:os';import path from 'node:path';import {once} from 'node:events';
+test('seat API protects consent, versions, persisted numbering and running games',async()=>{
+ const dir=await mkdtemp(path.join(tmpdir(),'seats-http-'));let child,url;
+ async function launch(){child=spawn(process.execPath,['server.mjs'],{cwd:path.resolve(import.meta.dirname,'..'),env:{...process.env,PORT:'0',HOST:'127.0.0.1',BASE_PATH:'/party',DATA_DIR:dir},stdio:['ignore','pipe','pipe']});url=await new Promise((resolve,reject)=>{child.stdout.on('data',b=>{const m=String(b).match(/http:\/\/localhost:\d+\/party/);if(m)resolve(m[0])});child.on('error',reject);child.once('exit',()=>reject(Error('server exited')))});}
+ async function stop(){const done=once(child,'exit');child.kill();await done;}
+ try{await launch();const req=async(route,data,cookie)=>{const r=await fetch(url+route,{method:data?'POST':'GET',headers:{'Content-Type':'application/json',cookie:cookie||''},body:data?JSON.stringify(data):undefined});return {status:r.status,data:await r.json(),cookie:r.headers.get('set-cookie')?.split(';')[0]}};
+ let x=await req('/api/rooms',{name:'p0'}),state=x.data;const route='/api/rooms/'+state.code,cookies=[x.cookie],ids=[state.you];for(let i=1;i<4;i++){x=await req(route+'/join',{name:'p'+i});cookies.push(x.cookie);ids.push(x.data.you);state=x.data;}
+ const act=async(i,a)=>{const x=await req(route+'/action',{...a,version:state.version},cookies[i]);if(x.status===200)state=x.data;return x;};
+ await act(0,{type:'seat-select',seat:4});const request=state.seatRequests[0].id;assert.equal((await act(1,{type:'seat-accept',request})).status,400);await act(3,{type:'seat-accept',request});assert.equal(state.players[0].id,ids[3]);assert.equal(state.host,ids[0]);assert.equal(state.you,ids[3]);assert.equal((await req(route+'/action',{type:'seat-select',seat:9,version:state.version-1},cookies[0])).status,409);
+ await act(1,{type:'seat-select',seat:9});await stop();await launch();state=(await req(route,null,cookies[0])).data;assert.equal(state.players.find(p=>p.id===ids[1]).seat,9);assert.equal(state.players[0].id,ids[3]);assert.equal((await act(0,{type:'start'})).status,200);assert.equal((await act(0,{type:'seat-select',seat:8})).status,400);assert.equal(state.game.players[0].id,ids[3]);
+ }finally{if(child?.exitCode===null)await stop();await rm(dir,{recursive:true,force:true});}
+});

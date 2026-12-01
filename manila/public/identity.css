@@ -1,0 +1,38 @@
+/* The same frame vocabulary is used in the hub and in both games. */
+[data-frame]{position:relative;box-sizing:border-box}[data-frame="sprout"]{outline:2px solid #c0ee8e!important;outline-offset:2px;box-shadow:0 0 0 5px #6aa94c25!important}[data-frame="tide"]{outline:2px solid #80d8ed!important;outline-offset:2px;box-shadow:0 0 0 5px #689dca55,0 0 16px #61d3e833!important}[data-frame="sun"]{outline:3px double #ffe19a!important;outline-offset:2px;box-shadow:0 0 0 6px #c48b4345,0 0 18px #eec67544!important}[data-frame="aurora"]{outline:2px solid #c4a4fa!important;outline-offset:2px;box-shadow:3px -2px 0 5px #9bcfd170,-3px 2px 0 5px #b17cdb70,0 0 20px #9c96ff55!important}
+.hub-game-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#181c27;color:#dbe3ef;padding:9px 18px;font:12px -apple-system,BlinkMacSystemFont,sans-serif;border-bottom:1px solid #48543b}.hub-game-bar a{color:#d4f1a0;text-decoration:none}.hub-game-bar button{font:inherit;padding:5px 10px;background:#2b3441;color:#d4f1a0;border:1px solid #52603e;border-radius:7px;cursor:pointer}.hub-game-bar+header{margin-top:0}.hub-game-bar .hub-mini{display:flex;gap:9px;align-items:center}.hub-mini img{width:24px;height:24px;border-radius:50%;object-fit:cover}.hub-identity-photo{width:100%;height:100%;object-fit:cover;border-radius:inherit}.avatar[data-frame] img{border-radius:inherit}
+
+/* Original premium vector frames; transparent center, no scripts or external requests. */
+[data-frame="astral"],[data-frame="inferno"],[data-frame="vinyl"],[data-frame="luna"],[data-frame="watermelon"],[data-frame="radish"],[data-frame="carrot"],[data-frame="linepuppy"],[data-frame="mickey"],[data-frame="stitch"],[data-frame="pooh"],[data-frame="stellalou"],[data-frame="cookieann"],[data-frame="olaf"],[data-frame="formula"]{overflow:visible!important;isolation:isolate}
+[data-frame="astral"]::before,[data-frame="inferno"]::before,[data-frame="vinyl"]::before,[data-frame="luna"]::before,[data-frame="watermelon"]::before,[data-frame="radish"]::before,[data-frame="carrot"]::before,[data-frame="linepuppy"]::before,[data-frame="mickey"]::before,[data-frame="stitch"]::before,[data-frame="pooh"]::before,[data-frame="stellalou"]::before,[data-frame="cookieann"]::before,[data-frame="olaf"]::before,[data-frame="formula"]::before{content:"";position:absolute;inset:-30%;width:auto;height:auto;border:0;border-radius:0;background:center/100% 100% no-repeat;pointer-events:none;z-index:2;transform:none;animation:none}
+[data-frame="astral"]::before{background-image:url("/games/assets/frames/astral.741740187066feb4.svg")}
+[data-frame="inferno"]::before{background-image:url("/games/assets/frames/inferno.8144a4db616b9caf.svg")}
+[data-frame="vinyl"]::before{background-image:url("/games/assets/frames/vinyl.5836a2f33e49ce01.svg")}
+[data-frame="luna"]::before{background-image:url("/games/assets/frames/luna.9c956ea03e8dfa7c.svg")}
+[data-frame="watermelon"]::before{background-image:url("/games/assets/frames/watermelon.a2c4833fdd75d37b.svg")}
+[data-frame="radish"]::before{background-image:url("/games/assets/frames/radish.8dfae29c9cf14353.svg")}
+[data-frame="carrot"]::before{background-image:url("/games/assets/frames/carrot.982feb347bdeedf3.svg")}
+[data-frame="linepuppy"]::before{background-image:url("/games/assets/frames/linepuppy.a8ba3cbf5cd789b3.svg")}
+[data-frame="mickey"]::before{background-image:url("/games/assets/frames/mickey.0219eb8b686fb36c.svg")}
+[data-frame="stitch"]::before{background-image:url("/games/assets/frames/stitch.e0c1d8fe968c1930.svg")}
+[data-frame="pooh"]::before{background-image:url("/games/assets/frames/pooh.54193fe7663539a7.svg")}
+[data-frame="stellalou"]::before{background-image:url("/games/assets/frames/stellalou.492567fc1020ae67.svg")}
+[data-frame="cookieann"]::before{background-image:url("/games/assets/frames/cookieann.8b9b70147949f38d.svg")}
+[data-frame="olaf"]::before{background-image:url("/games/assets/frames/olaf.547fe0ddd0966c61.svg")}
+[data-frame="formula"]::before{background-image:url("/games/assets/frames/formula.190ce4e300613d83.svg")}
+@media(prefers-reduced-motion:reduce){[data-frame="astral"]::before{background-image:url("/games/assets/frames/astral-still.ffcf359e231d85a9.svg")}
+[data-frame="inferno"]::before{background-image:url("/games/assets/frames/inferno-still.2f54c3c23ad02c36.svg")}
+[data-frame="vinyl"]::before{background-image:url("/games/assets/frames/vinyl-still.cd1ea78c0df9d991.svg")}
+[data-frame="luna"]::before{background-image:url("/games/assets/frames/luna-still.9d880764728db887.svg")}
+[data-frame="watermelon"]::before{background-image:url("/games/assets/frames/watermelon-still.15276ee385c06e25.svg")}
+[data-frame="radish"]::before{background-image:url("/games/assets/frames/radish-still.f7fd3ace7bc4dc88.svg")}
+[data-frame="carrot"]::before{background-image:url("/games/assets/frames/carrot-still.3bfcaf496d7f90be.svg")}
+[data-frame="linepuppy"]::before{background-image:url("/games/assets/frames/linepuppy-still.900a2060400aa9e7.svg")}
+[data-frame="mickey"]::before{background-image:url("/games/assets/frames/mickey-still.63313cc32ce3113f.svg")}
+[data-frame="stitch"]::before{background-image:url("/games/assets/frames/stitch-still.78178581afc12b7a.svg")}
+[data-frame="pooh"]::before{background-image:url("/games/assets/frames/pooh-still.6b61e125d3cdcb8a.svg")}
+[data-frame="stellalou"]::before{background-image:url("/games/assets/frames/stellalou-still.83a010ca5f633f6d.svg")}
+[data-frame="cookieann"]::before{background-image:url("/games/assets/frames/cookieann-still.342490c362a32f76.svg")}
+[data-frame="olaf"]::before{background-image:url("/games/assets/frames/olaf-still.9b9907b6fb2bc313.svg")}
+[data-frame="formula"]::before{background-image:url("/games/assets/frames/formula-still.92af0e226457c092.svg")}
+}

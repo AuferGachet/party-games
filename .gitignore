@@ -1,0 +1,29 @@
+# Runtime state and credentials (never commit)
+**/data/
+.local/
+.private/
+.env
+.env.*
+!.env.example
+**/account-seed*.json
+**/profiles.json
+**/rooms.json
+**/archives.json
+**/friends.json
+**/library.json
+**/credentials*.json
+**/credentials*.txt
+**/ssh.rtf
+**/known_hosts
+*.pem
+*.key
+id_rsa*
+id_ed25519*
+# Build/runtime junk
+node_modules/
+.DS_Store
+._*
+__pycache__/
+*.pyc
+*.log
+coverage/

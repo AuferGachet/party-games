@@ -1,0 +1,7 @@
+data/
+node_modules/
+.DS_Store
+ssh*
+*.pem
+*.key
+deploy/known_hosts
