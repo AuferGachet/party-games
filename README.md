@@ -7,7 +7,6 @@
 | game-hub | 登录、资料、签到、头像框、好友与房间入口 | /games/ |
 | party-host | 狼人杀、阿瓦隆、谁是卧底、真假释义等聚会游戏 | /party/ |
 | manila | 多人马尼拉桌游 | /manila/ |
-| momo | 羊绒团织：开团款式、截团与预计交付 | /momo/ |
 
 ## 本地运行
 
@@ -71,7 +70,3 @@ git push origin master
 ## 素材与许可
 
 公开仓库不代表第三方角色、美术或商标可自由商用。素材来源与依赖许可见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。本仓库未为全部项目内容授予统一开源许可证。
-
-## momo 羊绒团织展示页
-
-独立预览运行 `node momo/server.mjs`，访问 http://localhost:3030/momo/ 。款式、交期和拼团链接在 `momo/public/catalog.json` 维护，详见 [momo/README.md](momo/README.md)。
