@@ -1,0 +1,8 @@
+{
+  "demo": true,
+  "items": [
+    {"id":"288","name":"288款白雪颂歌小香风福利纱开衫","shortName":"白雪颂歌小香风开衫","description":"细腻肌理与金色纽扣，把冬日的温柔穿在身上。","image":"./images/288.jpg","status":"open","delivery":"待负责人公布","url":""},
+    {"id":"395","name":"395款福利纱芭蕾裙","shortName":"福利纱芭蕾裙","description":"轻盈裙摆，收藏日常里的一点浪漫。","image":"./images/395.png","status":"open","delivery":"待负责人公布","url":""},
+    {"id":"398","name":"398款福利纱麻花拉链帽衫","shortName":"福利纱麻花拉链帽衫","description":"立体麻花与柔软轮廓，陪你度过悠闲时光。","image":"./images/398.jpg","status":"closed","delivery":"2027 年 1 月上旬（演示，非实际交期）","url":""}
+  ]
+}
